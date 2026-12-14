@@ -225,8 +225,12 @@ export default function Header() {
       setEmployeeDatas(employees);
     }
 
-    if (isUserDataerror) {
+    // reload only once, otherwise a failing service keeps reloading the page
+    if (isUserDataerror && !sessionStorage.getItem("userDataReloaded")) {
+      sessionStorage.setItem("userDataReloaded", "true");
       window.location.reload(true);
+    } else if (userData) {
+      sessionStorage.removeItem("userDataReloaded");
     }
   }, [isLoadingUserData]);
 
